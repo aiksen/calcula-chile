@@ -3,7 +3,17 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const ARCHIVO = new URL('../data/indicadores.json', import.meta.url);
-const get = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'calculadoras-chile' } }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+// mindicador.cl a veces corta la conexión: se reintenta hasta 4 veces
+const get = async url => {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': 'calculadoras-chile' }, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return await r.json();
+    } catch (e) { if (i >= 4) throw e; console.warn('Reintento', i, url, e.message); await espera(5000 * i); }
+  }
+};
 const dia = s => s.slice(0, 10);
 
 const previo = JSON.parse(await readFile(ARCHIVO, 'utf8').catch(() => '{}'));
