@@ -1,0 +1,73 @@
+<main class="band"><div class="wrap">
+<h1>Calculadora de finiquito</h1>
+<p class="lead">Calcula cuánto te corresponde al terminar tu contrato: días trabajados, vacaciones pendientes y proporcionales, mes de aviso, indemnización por años de servicio y recargos, según la causal y el Código del Trabajo.</p>
+
+<div class="calc">
+<form class="panel" id="f" onsubmit="return false">
+  <div class="row2">
+    <div class="field"><label for="ini">Fecha de ingreso</label><input type="date" id="ini" value="2019-03-01"></div>
+    <div class="field"><label for="fin">Fecha de término</label><input type="date" id="fin"></div>
+  </div>
+  <div class="field">
+    <label for="causal">Causal de término</label>
+    <select id="causal">
+      <option value="161">Necesidades de la empresa (art. 161)</option>
+      <option value="159">Renuncia, mutuo acuerdo o fin de plazo (art. 159)</option>
+      <option value="160">Despido disciplinario (art. 160)</option>
+      <option value="171">Autodespido (art. 171)</option>
+    </select>
+    <small id="o-causal"></small>
+  </div>
+  <div class="field" id="f-aviso"><label><span><input type="checkbox" id="aviso"> Me avisaron con 30 días o más de anticipación</span></label></div>
+  <div class="field" id="f-injust"><label><span><input type="checkbox" id="injust"> Un juez declara el despido injustificado</span></label><small>Agrega el recargo legal sobre la indemnización por años de servicio.</small></div>
+  <div class="field">
+    <label for="sueldo">Sueldo bruto mensual</label>
+    <input type="number" id="sueldo" min="0" step="10000" value="1200000" inputmode="numeric">
+    <small>Sueldo base más gratificación y bonos fijos mensuales. Si es variable, usa el promedio de los últimos 3 meses. Sin horas extra.</small>
+  </div>
+  <div class="field">
+    <label for="noimp">Colación y movilización mensual</label>
+    <input type="number" id="noimp" min="0" step="5000" value="0" inputmode="numeric">
+    <small>Se suman a la base de la indemnización y del aviso cuando se pagan todos los meses.</small>
+  </div>
+  <div class="row2">
+    <div class="field"><label for="tom">Vacaciones ya tomadas</label><input type="number" id="tom" min="0" step="0.5" value="60"><small>Días hábiles en total desde que entraste</small></div>
+    <div class="field"><label for="dias">Días trabajados del último mes</label><input type="number" id="dias" min="0" max="31" step="1"><small id="o-dias">Se calcula con la fecha de término</small></div>
+  </div>
+  <details class="adv">
+    <summary>Más opciones</summary>
+    <div class="field"><label for="prog">Días extra de feriado progresivo al año</label><input type="number" id="prog" min="0" max="20" value="0"><small>Un día más por cada 3 años con el mismo empleador, después de 10 años cotizados.</small></div>
+    <div class="field"><label><span><input type="checkbox" id="afc" checked> Descontar aporte del empleador al seguro de cesantía</span></label><small>Solo se descuenta con necesidades de la empresa, y la Corte Suprema ha ordenado devolverlo si el despido se declara injustificado.</small></div>
+    <div class="field"><label for="afcm">Aporte del empleador en tu cuenta de cesantía</label><input type="number" id="afcm" min="0" step="10000" placeholder="Se estima solo"><small id="o-afc">Míralo en tu cartola AFC para el monto exacto.</small></div>
+  </details>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub">Total estimado del finiquito</p>
+  <p class="big" id="r-tot">…</p>
+  <p class="sub" id="r-sub"></p>
+  <div class="scroll" style="margin-top:12px"><table id="t"><thead><tr><th>Concepto</th><th>Detalle</th><th>Monto</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="r-nota"></p>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button></div>
+</section>
+</div>
+
+<div class="prose">
+<h2>Qué incluye un finiquito</h2>
+<ol>
+<li><b>Remuneración pendiente:</b> los días trabajados del último mes, a razón del sueldo mensual dividido en 30. A este monto se le descuentan AFP, salud e impuesto, como en cualquier liquidación.</li>
+<li><b>Vacaciones pendientes y proporcionales:</b> 15 días hábiles por año, o 1,25 por mes trabajado, menos los que ya tomaste. Los días hábiles se cuentan en el calendario desde el día siguiente al término, y se pagan también los sábados, domingos y festivos que caen en ese periodo. Por eso 10 días hábiles suelen ser unos 14 días pagados.</li>
+<li><b>Indemnización sustitutiva del aviso previo:</b> un mes de remuneración si te despiden por necesidades de la empresa sin avisarte con 30 días de anticipación.</li>
+<li><b>Indemnización por años de servicio:</b> 30 días de la última remuneración mensual por cada año trabajado, y una fracción de más de seis meses cuenta como año. Corresponde con al menos un año de antigüedad, con tope de 11 años y una remuneración tope de 90 UF.</li>
+<li><b>Recargos:</b> si un juez declara injustificado el despido, la indemnización sube 30% (necesidades de la empresa), 50% (autodespido) u 80% (despido disciplinario mal aplicado).</li>
+</ol>
+<p>La indemnización por años de servicio, el aviso previo y las vacaciones no pagan cotizaciones ni impuesto. Con renuncia, mutuo acuerdo o fin del plazo no corresponde indemnización por años de servicio, salvo que tu contrato diga otra cosa.</p>
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuánto plazo tiene el empleador para pagar el finiquito?</summary><p>Debe ponerlo a tu disposición dentro de 10 días hábiles desde la separación. Lo puedes firmar ante un ministro de fe o electrónicamente en el portal de la Dirección del Trabajo.</p></details>
+<details><summary>¿Pueden descontarme el seguro de cesantía?</summary><p>Con necesidades de la empresa, el empleador puede restar de la indemnización lo que él aportó a tu cuenta individual de cesantía (1,6% de tu sueldo cada mes). No puede tocar tus propios aportes, y si un tribunal declara injustificado el despido, la jurisprudencia de la Corte Suprema ordena devolverlo.</p></details>
+<details><summary>¿Qué pasa si no me pagaron las cotizaciones?</summary><p>Si al despedirte el empleador no tiene tus cotizaciones al día, el despido no produce el efecto de terminar el contrato (Ley Bustos) y sigue debiendo remuneraciones hasta que las pague. Revísalo antes de firmar.</p></details>
+</div>
+</div>
+</div></main>
+<!--js:finiquito.js-->

@@ -18,6 +18,8 @@ PAGINAS = [
      "Calcula tu sueldo líquido desde el bruto (o al revés) con AFP, Fonasa o isapre, seguro de cesantía e impuesto único con los tramos vigentes."),
     ("jubilacion.html", "Jubilación", "Calculadora de pensión AFP: cuánto será mi jubilación",
      "Estima tu pensión con tu saldo AFP, edad y sueldo, en pesos de hoy, sumando la PGU y el beneficio por años cotizados de la reforma de pensiones."),
+    ("finiquito.html", "Finiquito", "Calculadora de finiquito Chile: vacaciones, aviso e indemnización",
+     "Calcula tu finiquito según la causal: días trabajados, vacaciones pendientes y proporcionales, mes de aviso, indemnización por años de servicio con tope de 11 años y 90 UF, y recargos."),
 ]
 
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>'
@@ -33,7 +35,7 @@ def cabecera(archivo, titulo, desc, nav_activo):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
-<meta name="claude:search" content="Sitio de calculadoras financieras para Chile: simulador de crédito hipotecario en UF, interés compuesto con aportes mensuales, sueldo líquido con AFP, salud e impuesto único, y estimación de pensión AFP con PGU. Muestra la UF, UTM y dólar del día en una franja superior. Diseño claro tipo carta topográfica, con resultados grandes, deslizadores y gráficos de barras.">
+<meta name="claude:search" content="Sitio de calculadoras financieras para Chile: simulador de crédito hipotecario en UF, interés compuesto con aportes mensuales, sueldo líquido con AFP, salud e impuesto único, estimación de pensión AFP con PGU y cálculo de finiquito. Muestra la UF, UTM y dólar del día en una franja superior. Diseño claro tipo carta topográfica, con resultados grandes, deslizadores y gráficos de barras.">
 <meta name="description" content="{desc}">
 {canon}
 <meta property="og:title" content="{titulo}">

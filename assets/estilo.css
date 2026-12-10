@@ -44,7 +44,7 @@ h3{font-size:18px;margin:24px 0 6px}
 .field label,.field .lbl{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
 .field label output,.field .lbl output{font-variant-numeric:tabular-nums;color:var(--brown);font-weight:800;white-space:nowrap}
 .field small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
-input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number],input[type=text],input[type=date],select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
