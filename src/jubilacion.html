@@ -1,0 +1,82 @@
+<main class="band"><div class="wrap">
+<h1>Calculadora de jubilación: ¿cuánto será mi pensión?</h1>
+<p class="lead">Con tu saldo en la AFP, tu edad y tu sueldo, estima tu pensión mensual en pesos de hoy. Suma la PGU y el beneficio por años cotizados de la reforma de pensiones.</p>
+
+<div class="calc">
+<form class="panel" id="f" onsubmit="return false">
+  <div class="field">
+    <span class="lbl">Sexo (define la expectativa de vida)</span>
+    <fieldset id="sexo" class="seg" style="margin:0;padding:0">
+      <legend style="position:absolute;left:-9999px">Sexo</legend>
+      <label><input type="radio" name="sexo" value="m" checked><span>Mujer</span></label>
+      <label><input type="radio" name="sexo" value="h"><span>Hombre</span></label>
+    </fieldset>
+  </div>
+  <div class="row2">
+    <div class="field"><label for="edad">Edad hoy <output id="o-edad"></output></label><input type="range" id="edad" min="18" max="75" step="1" value="40"></div>
+    <div class="field"><label for="ret">Jubilas a los <output id="o-ret"></output></label><input type="range" id="ret" min="55" max="75" step="1" value="60"></div>
+  </div>
+  <div class="field">
+    <label for="saldo">Saldo actual en tu AFP</label>
+    <input type="number" id="saldo" min="0" step="100000" value="25000000" inputmode="numeric">
+    <small id="o-saldo">Lo ves en tu cartola o en la app de tu AFP (cuenta obligatoria).</small>
+  </div>
+  <div class="field">
+    <label for="sueldo">Sueldo bruto imponible mensual</label>
+    <input type="number" id="sueldo" min="0" step="10000" value="1200000" inputmode="numeric">
+    <small>Se cotiza el 10% con tope de 90 UF.</small>
+  </div>
+  <div class="field">
+    <label for="dens">Meses que cotizas al año <output id="o-dens"></output></label>
+    <input type="range" id="dens" min="0" max="100" step="5" value="80">
+    <small>Si tienes lagunas (cesantía, boletas, trabajo informal), bájalo. 100% es cotizar todos los meses.</small>
+  </div>
+  <div class="field">
+    <label for="rent">Rentabilidad real anual del fondo <output id="o-rent"></output></label>
+    <input type="range" id="rent" min="0" max="8" step="0.25" value="4">
+    <small>Sobre la inflación. 4% es un supuesto moderado; los fondos más riesgosos suelen rentar más en el largo plazo, con más altibajos.</small>
+  </div>
+  <details class="adv">
+    <summary>Más opciones</summary>
+    <div class="field"><label for="anosc">Años que llevas cotizados</label><input type="number" id="anosc" min="0" max="60" value="15"><small>Para el beneficio por años cotizados.</small></div>
+    <div class="field"><label><span><input type="checkbox" id="emp" checked> Incluir aporte del empleador de la reforma</span></label><small>Sube gradualmente hasta 4,5% del sueldo a tu cuenta en 2033.</small></div>
+    <div class="field"><label for="tint">Tasa para calcular la pensión <output id="o-tint"></output></label><input type="range" id="tint" min="1" max="6" step="0.1" value="3.5"><small>Tasa de interés de la renta vitalicia o del retiro programado.</small></div>
+  </details>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub">Pensión mensual estimada, en pesos de hoy</p>
+  <p class="big" id="r-tot">…</p>
+  <p class="sub" id="r-sub"></p>
+  <div class="bars" id="bars"></div>
+  <div class="kpis">
+    <div class="kpi"><span>Saldo al jubilar</span><b id="r-saldo"></b></div>
+    <div class="kpi"><span>Tasa de reemplazo</span><b id="r-reemp"></b></div>
+    <div class="kpi"><span>Años de pensión esperados</span><b id="r-vida"></b></div>
+  </div>
+  <p class="note" id="r-nota"></p>
+  <h3>Cómo crece tu fondo hasta jubilar</h3>
+  <div class="fig" id="fig"><svg role="img" aria-label="Saldo proyectado por edad, dividido en aportes y rentabilidad"></svg><div class="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--cap)"></i>Saldo actual y aportes</span><span><i style="background:var(--acc)"></i>Rentabilidad ganada</span></div>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button></div>
+</section>
+</div>
+
+<div class="prose">
+<h2>Cómo se estima tu pensión</h2>
+<ol>
+<li><b>Tu fondo hasta jubilar:</b> el saldo de hoy crece con la rentabilidad real que elijas, y cada mes que cotizas se suma el 10% de tu sueldo (más el aporte del empleador de la reforma, si lo incluyes). Todo está en pesos de hoy, así que la inflación ya está descontada.</li>
+<li><b>Pensión autofinanciada:</b> el fondo se reparte en los años que, en promedio, vivirá alguien de tu sexo que se jubila a esa edad, según las tablas de mortalidad de la CMF y la Superintendencia de Pensiones (una mujer que se jubila a los 60 vive en promedio hasta los 90,8 años y un hombre que se jubila a los 65, hasta los 86,6). Con renta vitalicia el monto es fijo de por vida; con retiro programado parte parecido y baja con los años.</li>
+<li><b>PGU:</b> desde los 65 años, si no estás en el 10% más rico y cumples los requisitos de residencia, el Estado paga hasta $250.275 al mes (monto para mayores de 75 desde septiembre de 2026 y para todos los mayores de 65 desde septiembre de 2027). Disminuye si tu pensión base supera $789.139 y se pierde sobre $1.252.602.</li>
+<li><b>Beneficio por años cotizados:</b> 0,1 UF por cada año cotizado, hasta 2,5 UF, desde los 65 años. Piden un mínimo de 20 años a los hombres y 10 a las mujeres (este último sube a 15 años de aquí a 2035).</li>
+</ol>
+<p>No incluye el bono por hijo, la compensación por expectativa de vida para mujeres, la cotización con rentabilidad protegida ni el APV. Considera pensión sin beneficiarios (cónyuge o hijos), que la bajaría algo.</p>
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué es la tasa de reemplazo?</summary><p>Es cuánto de tu último sueldo recibes como pensión. Una tasa de 50% significa que tu pensión es la mitad de tu sueldo.</p></details>
+<details><summary>¿Cómo subo mi pensión?</summary><p>Hay tres palancas: cotizar más meses al año, jubilar unos años después (el fondo crece y se reparte en menos años) y ahorrar en APV. Mueve los controles para ver cuál pesa más en tu caso.</p></details>
+<details><summary>¿Renta vitalicia o retiro programado?</summary><p>La renta vitalicia la paga una compañía de seguros y es fija en UF de por vida. El retiro programado lo paga la AFP, mantiene tu fondo heredable y baja con los años. Para comparar ofertas reales usa el SCOMP al momento de jubilar.</p></details>
+</div>
+</div>
+</div></main>
+<!--js:jubilacion.js-->

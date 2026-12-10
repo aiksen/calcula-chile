@@ -1,0 +1,64 @@
+<main class="band"><div class="wrap">
+<h1>Calculadora de interés compuesto</h1>
+<p class="lead">Cuánto crece tu ahorro si inviertes un monto inicial y aportas todos los meses. Míralo en pesos, en UF de hoy y descontando la inflación.</p>
+
+<div class="calc">
+<form class="panel" id="f" onsubmit="return false">
+  <div class="row2">
+    <div class="field"><label for="ini">Monto inicial</label><input type="number" id="ini" min="0" step="10000" value="1000000" inputmode="numeric"><small id="o-ini"></small></div>
+    <div class="field"><label for="apo">Aporte mensual</label><input type="number" id="apo" min="0" step="5000" value="100000" inputmode="numeric"><small id="o-apo"></small></div>
+  </div>
+  <div class="field">
+    <label for="tasa">Rentabilidad anual <output id="o-tasa"></output></label>
+    <input type="range" id="tasa" min="0" max="15" step="0.1" value="6">
+    <small>Rentabilidad nominal esperada, antes de inflación. Los depósitos a plazo y fondos de menor riesgo rinden menos; los de mayor riesgo, más en promedio pero con altibajos.</small>
+  </div>
+  <div class="field">
+    <label for="anos">Plazo <output id="o-anos"></output></label>
+    <input type="range" id="anos" min="1" max="40" step="1" value="20">
+  </div>
+  <div class="field">
+    <label><span><input type="checkbox" id="real"> Mostrar en pesos de hoy (descontar inflación)</span></label>
+    <div class="row2" style="margin-top:8px">
+      <div><label for="inf" class="lbl">Inflación anual</label><input type="number" id="inf" min="0" max="20" step="0.1" value="3"><small>3% es la meta del Banco Central</small></div>
+      <div><label for="sube" class="lbl">Aporte sube con IPC</label><select id="sube"><option value="1">Sí, se reajusta</option><option value="0">No, monto fijo</option></select></div>
+    </div>
+  </div>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub" id="r-lbl">Tendrás al final</p>
+  <p class="big" id="r-fin">…</p>
+  <p class="sub" id="r-uf"></p>
+  <div class="kpis">
+    <div class="kpi"><span>Total aportado</span><b id="r-apo"></b></div>
+    <div class="kpi"><span>Intereses ganados</span><b id="r-int"></b></div>
+    <div class="kpi"><span>Parte que son intereses</span><b id="r-pct"></b></div>
+    <div class="kpi"><span>Años para duplicar</span><b id="r-dup"></b></div>
+  </div>
+  <h3>Cómo se forma tu ahorro, año a año</h3>
+  <div class="fig" id="fig"><svg role="img" aria-label="Saldo acumulado por año dividido entre aportes e intereses"></svg><div class="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--cap)"></i>Lo que aportaste</span><span><i style="background:var(--acc)"></i>Intereses acumulados</span></div>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button><a class="btn" href="#tabla">Ver tabla año a año</a></div>
+</section>
+</div>
+
+<h2 id="tabla">Detalle año a año</h2>
+<div class="scroll"><table id="t"><thead><tr><th>Año</th><th>Aportado acumulado</th><th>Intereses acumulados</th><th>Saldo</th><th>Saldo en UF de hoy</th></tr></thead><tbody></tbody></table></div>
+
+<div class="prose">
+<h2>Qué es el interés compuesto</h2>
+<p>Es ganar intereses sobre los intereses. Cada mes, lo que rindió tu ahorro se suma al capital y el mes siguiente también genera rentabilidad. Al principio se nota poco; con los años, la parte magenta del gráfico termina siendo mayor que todo lo que aportaste.</p>
+<p>La calculadora convierte la tasa anual a una tasa mensual equivalente, <b>(1 + tasa)<sup>1/12</sup> − 1</b>, y suma tu aporte al final de cada mes.</p>
+<h2>Pesos nominales o pesos de hoy</h2>
+<p>Con 3% de inflación, un millón de pesos en 20 años compra lo que hoy compran unos 550 mil. Si marcas “mostrar en pesos de hoy”, la calculadora usa la rentabilidad real, <b>(1 + tasa) ÷ (1 + inflación) − 1</b>, para que el resultado se compare con precios actuales. También lo verás convertido a UF con la UF del día.</p>
+<h2>La regla del 72</h2>
+<p>Divide 72 por la rentabilidad anual y obtienes, aproximadamente, los años que tarda tu dinero en duplicarse. Al 6% anual son unos 12 años.</p>
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿El resultado incluye impuestos o comisiones?</summary><p>No. Usa una rentabilidad neta de comisiones si la conoces. Las ganancias de capital y los intereses pueden pagar impuesto según el instrumento; el APV y algunos instrumentos tienen beneficios tributarios.</p></details>
+<details><summary>¿Qué rentabilidad debo usar?</summary><p>Usa la del instrumento que estés evaluando: la tasa de un depósito a plazo, o la rentabilidad histórica de un fondo, sabiendo que la pasada no garantiza la futura.</p></details>
+</div>
+</div>
+</div></main>
+<!--js:compuesto.js-->

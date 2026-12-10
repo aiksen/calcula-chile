@@ -1,0 +1,120 @@
+/*
+VOICE: claro y preciso, como la sección de gráficos de un buen diario económico.
+IDEA: una carta topográfica del bolsillo: la UF es el nivel del mar, cada cálculo una ruta.
+PICTURE: el resultado grande junto a los controles y un gráfico de barras que muestra el mecanismo.
+COLOUR and TYPE: mar #bfe3ee, tierra #fbfbf2, curva café #a8551b, tinta #13242e, ruta magenta #d6127e; Overpass.
+LAYOUT: franja azul de indicadores arriba, calculadora en dos columnas, texto explicativo en columna angosta.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8f0f2);--mute:light-dark(#4d5f68,#9fb3bb);
+--sea:light-dark(#bfe3ee,#123544);--card:light-dark(#ffffff,#122833);--line:light-dark(#dfe3d6,#21414f);
+--brown:light-dark(#a8551b,#e0965c);--acc:light-dark(#d6127e,#f0509e);--cap:light-dark(#0b7fae,#2a9fd6);
+--good:light-dark(#2f7d32,#7cc47f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+
+/* cabecera */
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo svg{width:28px;height:28px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a[aria-current]{background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.ticker{background:var(--sea);border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;padding:10px max(5vw,16px);font-size:15px;align-items:baseline}
+.ticker b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticker .src{color:var(--mute);font-size:13px;margin-left:auto}
+
+/* títulos */
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:40px 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:24px 0 6px}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 24px}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.field{margin-bottom:18px}
+.field label,.field .lbl{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
+.field label output,.field .lbl output{font-variant-numeric:tabular-nums;color:var(--brown);font-weight:800;white-space:nowrap}
+.field small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{flex:1 1 0;margin:0;cursor:pointer;display:flex}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;font-weight:600;font-size:15px;text-align:center}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:-3px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+details.adv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+
+.result .big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:4px 0 6px;white-space:nowrap}
+.result .sub{color:var(--mute);font-size:15px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.kpi{border-top:2px solid var(--line);padding-top:8px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button,.btn{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri,.btn.pri{background:var(--ink);color:var(--bg)}
+
+/* gráfico */
+.fig{position:relative;min-height:300px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
+.tip b{font-variant-numeric:tabular-nums}
+.axis{fill:var(--mute);font-size:12px}
+.grid{stroke:var(--line)}
+
+/* barras desglose */
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;border-radius:0 4px 4px 0;background:var(--acc);min-width:2px}
+.bar .t.neto{background:var(--cap)}
+.bar b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* tablas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;color:var(--mute);font-size:13px}
+
+/* texto */
+.prose{max-width:70ch}
+.prose p,.prose li{font-size:17px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+
+/* portada */
+.hero{background:var(--sea);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;position:relative}
+.hero .uf{margin:6px 0 8px;font-size:clamp(48px,9vw,96px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.contour{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card h3{margin:10px 0 6px;font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.card .go{display:inline-block;margin-top:14px;font-weight:700;color:var(--acc)}
+.card svg{width:56px;height:56px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.why h3{margin-top:0}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:4px 0;max-width:80ch}
+
+@media(max-width:860px){.calc,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.ticker .src{margin-left:0}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aiksen.github.io/calcula-chile/sitemap.xml

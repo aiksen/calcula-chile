@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de crédito hipotecario en UF y pesos (Chile)</title>
+<meta name="claude:search" content="Sitio de calculadoras financieras para Chile: simulador de crédito hipotecario en UF, interés compuesto con aportes mensuales, sueldo líquido con AFP, salud e impuesto único, y estimación de pensión AFP con PGU. Muestra la UF, UTM y dólar del día en una franja superior. Diseño claro tipo carta topográfica, con resultados grandes, deslizadores y gráficos de barras.">
+<meta name="description" content="Calcula tu dividendo hipotecario en UF y en pesos con la UF de hoy, seguros de desgravamen e incendio, renta mínima y tabla de amortización.">
+<link rel="canonical" href="https://aiksen.github.io/calcula-chile/credito-hipotecario.html">
+<meta property="og:title" content="Simulador de crédito hipotecario en UF y pesos (Chile)">
+<meta property="og:description" content="Calcula tu dividendo hipotecario en UF y en pesos con la UF de hoy, seguros de desgravamen e incendio, renta mínima y tabla de amortización.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html" aria-current=page>Crédito hipotecario</a><a href="interes-compuesto.html">Interés compuesto</a><a href="sueldo-liquido.html">Sueldo líquido</a><a href="jubilacion.html">Jubilación</a></nav></div></header>
+<div class="ticker" id="ticker" aria-label="Indicadores del día"><div class="wrap">
+<span>UF hoy <b data-i="uf">…</b></span><span>UTM <b data-i="utm">…</b></span><span>Dólar <b data-i="dolar">…</b></span>
+<span class="src" data-i="src">Cargando indicadores…</span></div></div>
+<main class="band"><div class="wrap">
+<h1>Simulador de crédito hipotecario en UF</h1>
+<p class="lead">Mueve los controles y ve tu dividendo al instante, en UF y en pesos con la UF de hoy. Incluye seguros obligatorios, la renta que te pedirá el banco y la tabla de amortización completa.</p>
+
+<div class="calc">
+<form class="panel" id="f" onsubmit="return false">
+  <div class="field">
+    <label for="valor">Valor de la propiedad <output id="o-valor"></output></label>
+    <input type="range" id="valor-r" min="500" max="20000" step="50" value="3500" aria-label="Valor de la propiedad en UF (deslizador)">
+    <input type="number" id="valor" min="100" max="100000" step="10" value="3500" inputmode="decimal">
+    <small>En UF. Es el valor de tasación o de compra, el menor de los dos.</small>
+  </div>
+  <div class="field">
+    <label for="pie">Pie <output id="o-pie"></output></label>
+    <input type="range" id="pie" min="10" max="60" step="1" value="20">
+    <small>Los bancos financian normalmente hasta el 80% (pie mínimo de 20%), y hasta 90% en algunos casos.</small>
+  </div>
+  <div class="field">
+    <label for="plazo">Plazo <output id="o-plazo"></output></label>
+    <input type="range" id="plazo" min="5" max="30" step="1" value="25">
+  </div>
+  <div class="field">
+    <label for="tasa">Tasa de interés anual <output id="o-tasa"></output></label>
+    <input type="range" id="tasa" min="2" max="8" step="0.05" value="4.1">
+    <small>Tasa en UF. El promedio de los bancos fue 4,07% anual en septiembre de 2026 (Banco Central). Cotiza la tuya.</small>
+  </div>
+  <details class="adv">
+    <summary>Seguros (opcional)</summary>
+    <div class="field"><label><span><input type="checkbox" id="seg" checked> Incluir seguros en el dividendo</span></label></div>
+    <div class="row2">
+      <div class="field"><label for="desg">Desgravamen</label><input type="number" id="desg" step="0.001" min="0" value="0.015"><small>% mensual sobre el saldo</small></div>
+      <div class="field"><label for="inc">Incendio y sismo</label><input type="number" id="inc" step="0.001" min="0" value="0.025"><small>% mensual sobre el valor</small></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label><span><input type="checkbox" id="ces" checked> Seguro de cesantía</span></label><small>Paga dividendos si quedas sin trabajo. Es voluntario.</small></div>
+      <div class="field"><label for="cesp">Prima cesantía</label><input type="number" id="cesp" step="0.1" min="0" value="3"><small>% del dividendo</small></div>
+    </div>
+    <small class="note">Valores típicos de referencia. Tu banco te informará la prima exacta.</small>
+  </details>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub">Dividendo del primer mes</p>
+  <p class="big" id="r-div">…</p>
+  <p class="sub" id="r-div-uf"></p>
+  <p class="note" id="r-seg"></p>
+  <div class="kpis">
+    <div class="kpi"><span>Monto del crédito</span><b id="r-cred"></b></div>
+    <div class="kpi"><span>Pie que debes juntar</span><b id="r-pie"></b></div>
+    <div class="kpi"><span>Renta líquida sugerida</span><b id="r-renta"></b></div>
+    <div class="kpi"><span>Intereses totales</span><b id="r-int"></b></div>
+  </div>
+  <h3>Cuánto pagas cada año, y a qué va</h3>
+  <div class="fig" id="fig"><svg role="img" aria-label="Pago anual dividido entre capital e intereses"></svg><div class="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--cap)"></i>Capital (lo que amortizas)</span><span><i style="background:var(--acc)"></i>Intereses</span></div>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button><a class="btn" href="#tabla">Ver tabla de amortización</a></div>
+</section>
+</div>
+
+<h2 id="tabla">Tabla de amortización año a año</h2>
+<p class="note">Montos en UF. La columna en pesos usa la UF de hoy; con inflación, el valor en pesos de cada dividendo irá subiendo.</p>
+<div class="scroll"><table id="t"><thead><tr><th>Año</th><th>Pagado en el año</th><th>Capital</th><th>Intereses</th><th>Seguros</th><th>Saldo (UF)</th><th>Saldo hoy ($)</th></tr></thead><tbody></tbody></table></div>
+
+<div class="prose">
+<h2>Cómo se calcula el dividendo</h2>
+<p>El dividendo de un crédito hipotecario en Chile se calcula con el sistema francés: una cuota fija en UF que cubre intereses y capital. Al principio casi todo es interés; con los años la parte que va a capital crece. Es lo que muestra el gráfico.</p>
+<p>La fórmula es <b>cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>)</b>, donde C es el monto del crédito en UF, i es la tasa anual dividida en 12 y n el número de meses. A esa cuota se suman los seguros: desgravamen (sobre el saldo que debes), incendio y sismo (sobre el valor de la propiedad) y, si lo contratas, cesantía (un porcentaje del dividendo, que cubre algunas cuotas si pierdes el empleo).</p>
+<p>Como el crédito está en UF, la cuota en UF no cambia, pero en pesos sube con la inflación. Por eso aquí la ves con la UF del día, que se actualiza automáticamente cada mañana.</p>
+<h2>¿Cuánto tengo que ganar?</h2>
+<p>La mayoría de los bancos pide que el dividendo no supere el 25% de tu renta líquida mensual (algunos aceptan hasta 30%, sumando ingresos del grupo familiar). Por eso la renta sugerida es cuatro veces el dividendo.</p>
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuánto pie necesito para un crédito hipotecario?</summary><p>Normalmente 20% del valor de la propiedad. Con subsidios o garantías estatales algunos bancos financian hasta el 90%.</p></details>
+<details><summary>¿Conviene un plazo de 20, 25 o 30 años?</summary><p>A mayor plazo el dividendo es menor, pero pagas bastante más en intereses. Mueve el plazo en el simulador y compara la cifra de intereses totales.</p></details>
+<details><summary>¿Qué es la CAE?</summary><p>La Carga Anual Equivalente incluye tasa, seguros y gastos. Es el número para comparar ofertas entre bancos; siempre es mayor que la tasa de interés.</p></details>
+<details><summary>¿Por qué mi dividendo en pesos sube cada mes?</summary><p>Porque está en UF, que sube con la inflación. El monto en UF se mantiene; su valor en pesos cambia a diario.</p></details>
+</div>
+</div>
+</div></main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cuánto pie necesito para un crédito hipotecario?","acceptedAnswer":{"@type":"Answer","text":"Normalmente 20% del valor de la propiedad. Con subsidios o garantías especiales algunos bancos financian hasta el 90%."}},
+{"@type":"Question","name":"¿Por qué mi dividendo en pesos sube cada mes?","acceptedAnswer":{"@type":"Answer","text":"Porque está en UF, que sube con la inflación. El monto en UF se mantiene; su valor en pesos cambia a diario."}}]}</script>
+
+<footer class="band"><div class="wrap">
+<p><b>Calcula Chile</b> · Calculadoras con datos chilenos del día. UF, UTM y dólar desde el Banco Central y el SII, vía mindicador.cl.</p>
+<p>Los resultados son estimaciones referenciales y no constituyen una oferta ni asesoría financiera. Confirma condiciones con tu banco, AFP o empleador.</p>
+<p>Parámetros vigentes: tramos de impuesto único dic. 2026 (SII, expresados en UTM), topes imponibles 90 UF y 135,2 UF (desde feb. 2026), comisiones AFP según Superintendencia de Pensiones, PGU y beneficio por años cotizados según la reforma de pensiones (Ley 21.735).</p>
+</div></footer>
+<script src="assets/comun.js"></script>
+<script src="assets/hipotecario.js"></script>
+</body>
+</html>

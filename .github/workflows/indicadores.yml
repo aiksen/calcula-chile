@@ -1,0 +1,35 @@
+# Actualiza la UF, UTM y dólar todos los días y publica el sitio en GitHub Pages.
+name: Indicadores diarios
+on:
+  schedule:
+    - cron: '15 11 * * *'   # 08:15 en Chile (horario de verano), 07:15 en invierno
+    - cron: '30 13 * * 1-5' # segunda pasada tras publicarse el dólar observado
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/actualizar-indicadores.mjs
+      - name: Guardar cambios
+        run: |
+          git config user.name "indicadores-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/indicadores.json
+          git diff --cached --quiet || git commit -m "Indicadores $(date +%F)" && git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4

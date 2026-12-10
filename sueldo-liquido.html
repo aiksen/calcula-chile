@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de sueldo líquido Chile 2026</title>
+<meta name="claude:search" content="Sitio de calculadoras financieras para Chile: simulador de crédito hipotecario en UF, interés compuesto con aportes mensuales, sueldo líquido con AFP, salud e impuesto único, y estimación de pensión AFP con PGU. Muestra la UF, UTM y dólar del día en una franja superior. Diseño claro tipo carta topográfica, con resultados grandes, deslizadores y gráficos de barras.">
+<meta name="description" content="Calcula tu sueldo líquido desde el bruto (o al revés) con AFP, Fonasa o isapre, seguro de cesantía e impuesto único con los tramos vigentes.">
+<link rel="canonical" href="https://aiksen.github.io/calcula-chile/sueldo-liquido.html">
+<meta property="og:title" content="Calculadora de sueldo líquido Chile 2026">
+<meta property="og:description" content="Calcula tu sueldo líquido desde el bruto (o al revés) con AFP, Fonasa o isapre, seguro de cesantía e impuesto único con los tramos vigentes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html">Crédito hipotecario</a><a href="interes-compuesto.html">Interés compuesto</a><a href="sueldo-liquido.html" aria-current=page>Sueldo líquido</a><a href="jubilacion.html">Jubilación</a></nav></div></header>
+<div class="ticker" id="ticker" aria-label="Indicadores del día"><div class="wrap">
+<span>UF hoy <b data-i="uf">…</b></span><span>UTM <b data-i="utm">…</b></span><span>Dólar <b data-i="dolar">…</b></span>
+<span class="src" data-i="src">Cargando indicadores…</span></div></div>
+<main class="band"><div class="wrap">
+<h1>Calculadora de sueldo líquido</h1>
+<p class="lead">De sueldo bruto a líquido, o al revés. Con la comisión real de tu AFP, Fonasa o isapre, seguro de cesantía e impuesto único calculado con la UTM del mes.</p>
+
+<div class="calc">
+<form class="panel" id="f" onsubmit="return false">
+  <div class="field">
+    <span class="lbl">Quiero calcular</span>
+    <fieldset id="modo" class="seg" style="margin:0;padding:0">
+      <legend class="lbl" style="position:absolute;left:-9999px">Tipo de cálculo</legend>
+      <label><input type="radio" name="modo" value="b2l" checked><span>Bruto → líquido</span></label>
+      <label><input type="radio" name="modo" value="l2b"><span>Líquido → bruto</span></label>
+    </fieldset>
+  </div>
+  <div class="field">
+    <label for="monto" id="l-monto">Sueldo bruto mensual</label>
+    <input type="number" id="monto" min="0" step="10000" value="1500000" inputmode="numeric">
+    <input type="range" id="monto-r" min="500000" max="8000000" step="10000" value="1500000" aria-label="Monto (deslizador)">
+    <small>Incluye sueldo base, gratificación, horas extra y bonos imponibles.</small>
+  </div>
+  <div class="field">
+    <label for="afp">AFP</label>
+    <select id="afp"></select>
+  </div>
+  <div class="field">
+    <span class="lbl">Salud</span>
+    <fieldset id="salud" class="seg" style="margin:0;padding:0">
+      <legend style="position:absolute;left:-9999px">Sistema de salud</legend>
+      <label><input type="radio" name="salud" value="fonasa" checked><span>Fonasa</span></label>
+      <label><input type="radio" name="salud" value="isapre"><span>Isapre</span></label>
+    </fieldset>
+    <div id="isa" hidden style="margin-top:8px"><label for="plan" class="lbl">Valor del plan (UF)</label><input type="number" id="plan" min="0" step="0.01" value="3.5"></div>
+  </div>
+  <div class="field">
+    <span class="lbl">Contrato</span>
+    <fieldset id="contrato" class="seg" style="margin:0;padding:0">
+      <legend style="position:absolute;left:-9999px">Tipo de contrato</legend>
+      <label><input type="radio" name="contrato" value="indef" checked><span>Indefinido</span></label>
+      <label><input type="radio" name="contrato" value="fijo"><span>Plazo fijo u obra</span></label>
+    </fieldset>
+  </div>
+  <div class="field">
+    <label for="noimp">Colación y movilización</label>
+    <input type="number" id="noimp" min="0" step="5000" value="0" inputmode="numeric">
+    <small>Asignaciones no imponibles: no pagan cotizaciones ni impuesto.</small>
+  </div>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub" id="r-lbl">Tu sueldo líquido</p>
+  <p class="big" id="r-big">…</p>
+  <p class="sub" id="r-sub"></p>
+  <div class="bars" id="bars"></div>
+  <div class="kpis">
+    <div class="kpi"><span>Tramo de impuesto</span><b id="r-tramo"></b></div>
+    <div class="kpi"><span>Descuentos sobre el bruto</span><b id="r-desc"></b></div>
+    <div class="kpi"><span>Sueldo en UF</span><b id="r-uf"></b></div>
+  </div>
+  <p class="note" id="r-tope"></p>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button></div>
+</section>
+</div>
+
+<h2>Tramos del impuesto único de segunda categoría</h2>
+<p class="note" id="t-utm">Calculados con la UTM del mes.</p>
+<div class="scroll"><table id="t"><thead><tr><th>Renta imponible mensual desde</th><th>Hasta</th><th>Tasa</th><th>Cantidad a rebajar</th></tr></thead><tbody></tbody></table></div>
+
+<div class="prose">
+<h2>Cómo se calcula el sueldo líquido en Chile</h2>
+<ol>
+<li><b>AFP:</b> 10% obligatorio para tu cuenta más la comisión de tu AFP, sobre la renta imponible con tope de 90 UF.</li>
+<li><b>Salud:</b> 7% para Fonasa. En isapre pagas el mayor entre el 7% y el valor de tu plan; para el impuesto solo se descuenta el 7%.</li>
+<li><b>Seguro de cesantía:</b> 0,6% si tu contrato es indefinido, con tope de 135,2 UF. Con contrato a plazo fijo lo paga solo el empleador.</li>
+<li><b>Impuesto único:</b> a lo que queda se aplica la tabla de tramos del SII, que se expresa en UTM y cambia cada mes con ella.</li>
+</ol>
+<p>El seguro de invalidez y sobrevivencia y los nuevos aportes del empleador de la reforma de pensiones no se descuentan de tu sueldo, por eso no aparecen aquí.</p>
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué es el tope imponible?</summary><p>Es el máximo sobre el que se calculan las cotizaciones. Desde febrero de 2026 es 90 UF para AFP y salud, y 135,2 UF para el seguro de cesantía. Lo que ganes sobre ese monto no paga cotizaciones.</p></details>
+<details><summary>¿Desde cuánto se paga impuesto?</summary><p>Desde 13,5 UTM de renta tributable al mes, cerca de $982.827 en diciembre de 2026. Bajo eso estás exento.</p></details>
+<details><summary>¿Qué AFP cobra menos?</summary><p>Hoy AFP Uno (0,46%) y Modelo (0,58%) tienen las comisiones más bajas. Elige otra AFP en la calculadora para ver la diferencia en pesos.</p></details>
+</div>
+</div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p><b>Calcula Chile</b> · Calculadoras con datos chilenos del día. UF, UTM y dólar desde el Banco Central y el SII, vía mindicador.cl.</p>
+<p>Los resultados son estimaciones referenciales y no constituyen una oferta ni asesoría financiera. Confirma condiciones con tu banco, AFP o empleador.</p>
+<p>Parámetros vigentes: tramos de impuesto único dic. 2026 (SII, expresados en UTM), topes imponibles 90 UF y 135,2 UF (desde feb. 2026), comisiones AFP según Superintendencia de Pensiones, PGU y beneficio por años cotizados según la reforma de pensiones (Ley 21.735).</p>
+</div></footer>
+<script src="assets/comun.js"></script>
+<script src="assets/sueldo.js"></script>
+</body>
+</html>

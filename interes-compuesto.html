@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de interés compuesto con aportes mensuales</title>
+<meta name="claude:search" content="Sitio de calculadoras financieras para Chile: simulador de crédito hipotecario en UF, interés compuesto con aportes mensuales, sueldo líquido con AFP, salud e impuesto único, y estimación de pensión AFP con PGU. Muestra la UF, UTM y dólar del día en una franja superior. Diseño claro tipo carta topográfica, con resultados grandes, deslizadores y gráficos de barras.">
+<meta name="description" content="Calcula cuánto crece tu ahorro con interés compuesto y aportes mensuales, en pesos y en UF de hoy, con gráfico año a año.">
+<link rel="canonical" href="https://aiksen.github.io/calcula-chile/interes-compuesto.html">
+<meta property="og:title" content="Calculadora de interés compuesto con aportes mensuales">
+<meta property="og:description" content="Calcula cuánto crece tu ahorro con interés compuesto y aportes mensuales, en pesos y en UF de hoy, con gráfico año a año.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html">Crédito hipotecario</a><a href="interes-compuesto.html" aria-current=page>Interés compuesto</a><a href="sueldo-liquido.html">Sueldo líquido</a><a href="jubilacion.html">Jubilación</a></nav></div></header>
+<div class="ticker" id="ticker" aria-label="Indicadores del día"><div class="wrap">
+<span>UF hoy <b data-i="uf">…</b></span><span>UTM <b data-i="utm">…</b></span><span>Dólar <b data-i="dolar">…</b></span>
+<span class="src" data-i="src">Cargando indicadores…</span></div></div>
+<main class="band"><div class="wrap">
+<h1>Calculadora de interés compuesto</h1>
+<p class="lead">Cuánto crece tu ahorro si inviertes un monto inicial y aportas todos los meses. Míralo en pesos, en UF de hoy y descontando la inflación.</p>
+
+<div class="calc">
+<form class="panel" id="f" onsubmit="return false">
+  <div class="row2">
+    <div class="field"><label for="ini">Monto inicial</label><input type="number" id="ini" min="0" step="10000" value="1000000" inputmode="numeric"><small id="o-ini"></small></div>
+    <div class="field"><label for="apo">Aporte mensual</label><input type="number" id="apo" min="0" step="5000" value="100000" inputmode="numeric"><small id="o-apo"></small></div>
+  </div>
+  <div class="field">
+    <label for="tasa">Rentabilidad anual <output id="o-tasa"></output></label>
+    <input type="range" id="tasa" min="0" max="15" step="0.1" value="6">
+    <small>Rentabilidad nominal esperada, antes de inflación. Los depósitos a plazo y fondos de menor riesgo rinden menos; los de mayor riesgo, más en promedio pero con altibajos.</small>
+  </div>
+  <div class="field">
+    <label for="anos">Plazo <output id="o-anos"></output></label>
+    <input type="range" id="anos" min="1" max="40" step="1" value="20">
+  </div>
+  <div class="field">
+    <label><span><input type="checkbox" id="real"> Mostrar en pesos de hoy (descontar inflación)</span></label>
+    <div class="row2" style="margin-top:8px">
+      <div><label for="inf" class="lbl">Inflación anual</label><input type="number" id="inf" min="0" max="20" step="0.1" value="3"><small>3% es la meta del Banco Central</small></div>
+      <div><label for="sube" class="lbl">Aporte sube con IPC</label><select id="sube"><option value="1">Sí, se reajusta</option><option value="0">No, monto fijo</option></select></div>
+    </div>
+  </div>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub" id="r-lbl">Tendrás al final</p>
+  <p class="big" id="r-fin">…</p>
+  <p class="sub" id="r-uf"></p>
+  <div class="kpis">
+    <div class="kpi"><span>Total aportado</span><b id="r-apo"></b></div>
+    <div class="kpi"><span>Intereses ganados</span><b id="r-int"></b></div>
+    <div class="kpi"><span>Parte que son intereses</span><b id="r-pct"></b></div>
+    <div class="kpi"><span>Años para duplicar</span><b id="r-dup"></b></div>
+  </div>
+  <h3>Cómo se forma tu ahorro, año a año</h3>
+  <div class="fig" id="fig"><svg role="img" aria-label="Saldo acumulado por año dividido entre aportes e intereses"></svg><div class="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--cap)"></i>Lo que aportaste</span><span><i style="background:var(--acc)"></i>Intereses acumulados</span></div>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button><a class="btn" href="#tabla">Ver tabla año a año</a></div>
+</section>
+</div>
+
+<h2 id="tabla">Detalle año a año</h2>
+<div class="scroll"><table id="t"><thead><tr><th>Año</th><th>Aportado acumulado</th><th>Intereses acumulados</th><th>Saldo</th><th>Saldo en UF de hoy</th></tr></thead><tbody></tbody></table></div>
+
+<div class="prose">
+<h2>Qué es el interés compuesto</h2>
+<p>Es ganar intereses sobre los intereses. Cada mes, lo que rindió tu ahorro se suma al capital y el mes siguiente también genera rentabilidad. Al principio se nota poco; con los años, la parte magenta del gráfico termina siendo mayor que todo lo que aportaste.</p>
+<p>La calculadora convierte la tasa anual a una tasa mensual equivalente, <b>(1 + tasa)<sup>1/12</sup> − 1</b>, y suma tu aporte al final de cada mes.</p>
+<h2>Pesos nominales o pesos de hoy</h2>
+<p>Con 3% de inflación, un millón de pesos en 20 años compra lo que hoy compran unos 550 mil. Si marcas “mostrar en pesos de hoy”, la calculadora usa la rentabilidad real, <b>(1 + tasa) ÷ (1 + inflación) − 1</b>, para que el resultado se compare con precios actuales. También lo verás convertido a UF con la UF del día.</p>
+<h2>La regla del 72</h2>
+<p>Divide 72 por la rentabilidad anual y obtienes, aproximadamente, los años que tarda tu dinero en duplicarse. Al 6% anual son unos 12 años.</p>
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿El resultado incluye impuestos o comisiones?</summary><p>No. Usa una rentabilidad neta de comisiones si la conoces. Las ganancias de capital y los intereses pueden pagar impuesto según el instrumento; el APV y algunos instrumentos tienen beneficios tributarios.</p></details>
+<details><summary>¿Qué rentabilidad debo usar?</summary><p>Usa la del instrumento que estés evaluando: la tasa de un depósito a plazo, o la rentabilidad histórica de un fondo, sabiendo que la pasada no garantiza la futura.</p></details>
+</div>
+</div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p><b>Calcula Chile</b> · Calculadoras con datos chilenos del día. UF, UTM y dólar desde el Banco Central y el SII, vía mindicador.cl.</p>
+<p>Los resultados son estimaciones referenciales y no constituyen una oferta ni asesoría financiera. Confirma condiciones con tu banco, AFP o empleador.</p>
+<p>Parámetros vigentes: tramos de impuesto único dic. 2026 (SII, expresados en UTM), topes imponibles 90 UF y 135,2 UF (desde feb. 2026), comisiones AFP según Superintendencia de Pensiones, PGU y beneficio por años cotizados según la reforma de pensiones (Ley 21.735).</p>
+</div></footer>
+<script src="assets/comun.js"></script>
+<script src="assets/compuesto.js"></script>
+</body>
+</html>
