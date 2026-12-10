@@ -1,0 +1,6 @@
+# Avisa con un pull request cuando haya versiones nuevas (o parches de seguridad) de las acciones usadas.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

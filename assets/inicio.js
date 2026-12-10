@@ -5,7 +5,7 @@
   });
   // Línea de la UF diaria desde el archivo de datos
   fetch('data/indicadores.json', { cache: 'no-cache' }).then(r => r.json()).then(j => {
-    const serie = Object.entries(j.ufSerie || {}).sort((a, b) => a[0] < b[0] ? -1 : 1);
+    const serie = Object.entries(j.ufSerie || {}).filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(v) && v > 10000 && v < 200000).sort((a, b) => a[0] < b[0] ? -1 : 1);
     if (serie.length < 2) return;
     const hoy = CL.hoyISO();
     const iHoy = serie.findIndex(s => s[0] === hoy);

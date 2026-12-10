@@ -22,10 +22,18 @@ PAGINAS = [
      "Calcula tu finiquito según la causal: días trabajados, vacaciones pendientes y proporcionales, mes de aviso, indemnización por años de servicio con tope de 11 años y 90 UF, y recargos."),
 ]
 
+# Política de seguridad de contenido: solo scripts propios, fuentes de Google y datos de mindicador.cl.
+# Se aplica en el sitio publicado (no en la vista previa, que corre dentro de un marco con sus propias reglas).
+CSP = ("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+       "img-src 'self' data:; connect-src 'self' https://mindicador.cl; object-src 'none'; base-uri 'self'; "
+       "form-action 'none'; upgrade-insecure-requests\">")
+
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>'
 
 
 def cabecera(archivo, titulo, desc, nav_activo):
+    csp = CSP if SITIO else ""
     canon = f'<link rel="canonical" href="{SITIO}/{"" if archivo == "index.html" else archivo}">' if SITIO else ""
     nav = "".join(
         f'<a href="{a}"{" aria-current=page" if a == archivo else ""}>{n}</a>' for a, n, *_ in PAGINAS[1:])
@@ -37,6 +45,8 @@ def cabecera(archivo, titulo, desc, nav_activo):
 <title>{titulo}</title>
 <meta name="claude:search" content="Sitio de calculadoras financieras para Chile: simulador de crédito hipotecario en UF, interés compuesto con aportes mensuales, sueldo líquido con AFP, salud e impuesto único, estimación de pensión AFP con PGU y cálculo de finiquito. Muestra la UF, UTM y dólar del día en una franja superior. Diseño claro tipo carta topográfica, con resultados grandes, deslizadores y gráficos de barras.">
 <meta name="description" content="{desc}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{csp}
 {canon}
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">

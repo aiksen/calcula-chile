@@ -23,8 +23,8 @@ window.CL = (() => {
   const KEY = 'cl-indicadores-v1';
   let ind = null;
   const listeners = [];
-  const leerCache = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
-  const guardar = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { } };
+  const leerCache = () => { try { return valido(JSON.parse(localStorage.getItem(KEY))); } catch { return null; } };
+  const guardar = v => { v = valido(v); if (!v) return; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { } };
 
   async function conTimeout(url, ms) {
     const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
@@ -32,11 +32,25 @@ window.CL = (() => {
     finally { clearTimeout(t); }
   }
 
+  // Solo se aceptan números dentro de rangos razonables y fechas AAAA-MM-DD; cualquier otra cosa se descarta.
+  const RANGO = { uf: [10000, 200000], utm: [10000, 500000], dolar: [100, 5000] };
+  const fechaOK = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  function valido(v) {
+    if (!v || typeof v !== 'object') return null;
+    const o = { fuente: typeof v.fuente === 'string' ? v.fuente.slice(0, 80) : '', enVivo: !!v.enVivo };
+    for (const k in RANGO) {
+      const n = Number(v[k]), f = v[k + 'Fecha'];
+      if (!Number.isFinite(n) || n < RANGO[k][0] || n > RANGO[k][1] || !fechaOK(f)) return null;
+      o[k] = n; o[k + 'Fecha'] = f;
+    }
+    return o;
+  }
+
   function desdeArchivo(j) {
     const hoy = hoyISO();
     const ufHoy = j.ufSerie && j.ufSerie[hoy];
     return {
-      uf: ufHoy || j.uf.valor, ufFecha: ufHoy ? hoy : j.uf.fecha,
+      uf: Number.isFinite(ufHoy) ? ufHoy : j.uf.valor, ufFecha: Number.isFinite(ufHoy) ? hoy : j.uf.fecha,
       utm: j.utm.valor, utmFecha: j.utm.fecha,
       dolar: j.dolar.valor, dolarFecha: j.dolar.fecha,
       fuente: j.fuente, enVivo: false
@@ -48,7 +62,7 @@ window.CL = (() => {
     const cache = leerCache();
     if (cache) emitir(cache);
     let base = null;
-    try { base = desdeArchivo(await conTimeout('data/indicadores.json', 5000)); emitir(base); } catch { }
+    try { base = valido(desdeArchivo(await conTimeout('data/indicadores.json', 5000))); if (base) emitir(base); } catch { }
     if (base && base.ufFecha === hoy && base.dolarFecha === hoy) { guardar(base); return; }
     try {
       const m = await conTimeout('https://mindicador.cl/api', 5000);
@@ -56,11 +70,12 @@ window.CL = (() => {
       const vivo = { uf: m.uf.valor, ufFecha: f(m.uf), utm: m.utm.valor, utmFecha: f(m.utm), dolar: m.dolar.valor, dolarFecha: f(m.dolar), fuente: 'mindicador.cl (Banco Central)', enVivo: true };
       // conservar la UF del archivo si es del día y la de la API viene atrasada
       if (base && base.ufFecha === hoy && vivo.ufFecha !== hoy) { vivo.uf = base.uf; vivo.ufFecha = hoy; }
-      emitir(vivo); guardar(vivo);
+      if (valido(vivo)) { emitir(vivo); guardar(vivo); }
     } catch { if (base) guardar(base); }
   }
 
   function emitir(v) {
+    v = valido(v); if (!v) return;
     ind = v;
     const t = document.getElementById('ticker');
     if (t) {
@@ -79,10 +94,18 @@ window.CL = (() => {
     let mem = {}; try { mem = JSON.parse(localStorage.getItem(clave)) || {}; } catch { }
     ids.forEach(id => {
       const el = document.getElementById(id); if (!el) return;
-      const v = q.has(id) ? q.get(id) : mem[id];
+      let v = q.has(id) ? q.get(id) : mem[id];
       if (v == null) return;
-      if (el.type === 'checkbox') el.checked = v === '1' || v === true;
-      else if (el.tagName === 'FIELDSET') { const r = el.querySelector('input[value="' + v + '"]'); if (r) r.checked = true; }
+      v = String(v).slice(0, 40);
+      if (el.type === 'checkbox') el.checked = v === '1' || v === 'true';
+      else if (el.tagName === 'FIELDSET') { const r = [...el.querySelectorAll('input')].find(i => i.value === v); if (r) r.checked = true; }
+      else if (el.tagName === 'SELECT') { if ([...el.options].some(o => o.value === v)) el.value = v; }
+      else if (el.type === 'number' || el.type === 'range') {
+        const n = Number(v); if (!Number.isFinite(n)) return;
+        const min = el.min !== '' ? +el.min : -Infinity, max = el.max !== '' ? +el.max : Infinity;
+        el.value = Math.min(max, Math.max(min, n));
+      }
+      else if (el.type === 'date') { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) el.value = v; }
       else el.value = v;
     });
     const leer = () => {
