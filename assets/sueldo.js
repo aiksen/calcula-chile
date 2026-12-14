@@ -15,16 +15,23 @@
 
   const radio = n => document.querySelector(`input[name=${n}]:checked`).value;
 
+  // Las liquidaciones redondean cada descuento al peso.
+  const r0 = Math.round;
   function liquido(bruto, p) {
     const imp = Math.min(bruto, TOPE_AFP * p.uf);
-    const afp = imp * (0.10 + p.com / 100);
-    const salud7 = imp * 0.07;
-    const salud = p.isapre ? Math.max(salud7, p.plan * p.uf) : salud7;
-    const afc = p.indef ? Math.min(bruto, TOPE_AFC * p.uf) * 0.006 : 0;
-    const base = Math.max(0, bruto - afp - salud7 - afc);
+    const afp = r0(imp * (0.10 + p.com / 100));
+    const salud7 = r0(imp * 0.07);
+    // Isapre: si el plan cuesta más que el 7%, la diferencia es la "cotización adicional".
+    const adicional = p.isapre ? Math.max(0, r0(p.plan * p.uf) - salud7) : 0;
+    const salud = salud7 + adicional;
+    const afc = p.indef ? r0(Math.min(bruto, TOPE_AFC * p.uf) * 0.006) : 0;
+    // Para el impuesto se descuenta toda la cotización de salud (7% + adicional),
+    // con tope del 7% de 90 UF (art. 42 N°1 Ley de la Renta).
+    const saludTrib = Math.min(salud, r0(0.07 * TOPE_AFP * p.uf));
+    const base = Math.max(0, bruto - afp - saludTrib - afc);
     let tr = 0; TRAMOS.forEach((t, i) => { if (base > t[0] * p.utm) tr = i; });
-    const impuesto = Math.max(0, base * TRAMOS[tr][1] - TRAMOS[tr][2] * p.utm);
-    return { bruto, imp, afp, salud, afc, base, tr, impuesto, liq: bruto - afp - salud - afc - impuesto };
+    const impuesto = Math.max(0, r0(base * TRAMOS[tr][1] - TRAMOS[tr][2] * p.utm));
+    return { bruto, imp, afp, salud7, adicional, salud, afc, base, tr, impuesto, liq: bruto - afp - salud - afc - impuesto };
   }
 
   function calcular() {
@@ -50,7 +57,9 @@
       $('r-lbl').textContent = 'Sueldo bruto que debes pedir'; $('r-big').textContent = CL.clp(r.bruto);
       $('r-sub').textContent = 'Para recibir ' + CL.clp(liqTotal) + ' líquidos' + (noimp ? ', incluyendo ' + CL.clp(noimp) + ' no imponible' : '');
     }
-    const filas = [['Sueldo bruto', r.bruto, 'neto'], ['AFP ' + CL.pct(10 + p.com), r.afp], [p.isapre ? 'Isapre' : 'Fonasa 7%', r.salud], ['Seguro cesantía', r.afc], ['Impuesto único', r.impuesto]];
+    const filas = [['Sueldo bruto', r.bruto, 'neto'], ['AFP ' + CL.pct(10 + p.com), r.afp], [(p.isapre ? 'Isapre' : 'Fonasa') + ' 7%', r.salud7]];
+    if (r.adicional) filas.push(['Adicional isapre', r.adicional]);
+    filas.push(['Seguro cesantía', r.afc], ['Impuesto único', r.impuesto]);
     if (noimp) filas.push(['No imponibles', noimp, 'neto']);
     filas.push(['Sueldo líquido', liqTotal, 'neto']);
     const max = Math.max(r.bruto + noimp, 1);
@@ -59,6 +68,7 @@
     const desc = r.bruto - r.liq;
     $('r-desc').textContent = r.bruto ? CL.pct(desc / r.bruto * 100, 1) : '—';
     $('r-uf').textContent = CL.uf(r.bruto / p.uf);
+    $('r-base').textContent = CL.clp(r.base);
     $('r-tope').textContent = r.bruto > TOPE_AFP * p.uf ? 'Tu sueldo supera el tope imponible de 90 UF (' + CL.clp(TOPE_AFP * p.uf) + '): AFP y salud se calculan sobre ese tope.' : '';
 
     $('t-utm').textContent = 'Calculados con la UTM de ' + CL.clp(p.utm) + '. Tu tramo está destacado.';
