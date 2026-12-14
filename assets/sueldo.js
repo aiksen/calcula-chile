@@ -50,6 +50,8 @@
       r = liquido(Math.round(hi), p);
     }
     const liqTotal = r.liq + noimp;
+    // Cada AFP muestra su % total y cuánto te descontaría en pesos con este sueldo
+    [...$('afp').options].forEach((o, i) => { const c = AFP[i][2]; o.textContent = `${AFP[i][1]} · ${CL.pct(10 + c)} · ${CL.clp(r0(r.imp * (0.10 + c / 100)))}`; });
     if (modo === 'b2l') {
       $('r-lbl').textContent = 'Tu sueldo líquido'; $('r-big').textContent = CL.clp(liqTotal);
       $('r-sub').textContent = 'Desde un bruto de ' + CL.clp(r.bruto) + (noimp ? ' + ' + CL.clp(noimp) + ' no imponible' : '');
