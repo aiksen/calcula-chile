@@ -3,7 +3,7 @@
 <p class="lead">Mueve los controles y ve tu dividendo al instante, en UF y en pesos con la UF de hoy. Incluye seguros obligatorios, la renta que te pedirá el banco y la tabla de amortización completa.</p>
 
 <div class="calc">
-<form class="panel" id="f" onsubmit="return false">
+<form class="panel" id="f">
   <div class="field">
     <label for="valor">Valor de la propiedad <output id="o-valor"></output></label>
     <input type="range" id="valor-r" min="500" max="20000" step="50" value="3500" aria-label="Valor de la propiedad en UF (deslizador)">
@@ -54,8 +54,10 @@
   <div class="fig" id="fig"><svg role="img" aria-label="Pago anual dividido entre capital e intereses"></svg><div class="tip"></div></div>
   <div class="legend"><span><i style="background:var(--cap)"></i>Capital (lo que amortizas)</span><span><i style="background:var(--acc)"></i>Intereses</span></div>
   <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button><a class="btn" href="#tabla">Ver tabla de amortización</a></div>
+<!--socio:hipotecario-->
 </section>
 </div>
+<!--anuncio:resultado-->
 
 <h2 id="tabla">Tabla de amortización año a año</h2>
 <p class="note">Montos en UF. La columna en pesos usa la UF de hoy; con inflación, el valor en pesos de cada dividendo irá subiendo.</p>
@@ -68,6 +70,7 @@
 <p>Como el crédito está en UF, la cuota en UF no cambia, pero en pesos sube con la inflación. Por eso aquí la ves con la UF del día, que se actualiza automáticamente cada mañana.</p>
 <h2>¿Cuánto tengo que ganar?</h2>
 <p>La mayoría de los bancos pide que el dividendo no supere el 25% de tu renta líquida mensual (algunos aceptan hasta 30%, sumando ingresos del grupo familiar). Por eso la renta sugerida es cuatro veces el dividendo.</p>
+<!--anuncio:contenido-->
 <div class="faq">
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Cuánto pie necesito para un crédito hipotecario?</summary><p>Normalmente 20% del valor de la propiedad. Con subsidios o garantías estatales algunos bancos financian hasta el 90%.</p></details>

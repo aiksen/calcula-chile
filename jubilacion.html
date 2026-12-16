@@ -9,16 +9,19 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://mindicador.cl; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://aiksen.github.io/calcula-chile/jubilacion.html">
+<meta property="og:url" content="https://aiksen.github.io/calcula-chile/jubilacion.html">
 <meta property="og:title" content="Calculadora de pensión AFP: cuánto será mi jubilación">
 <meta property="og:description" content="Estima tu pensión con tu saldo AFP, edad y sueldo, en pesos de hoy, sumando la PGU y el beneficio por años cotizados de la reforma de pensiones.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de pensión AFP: cuánto será mi jubilación", "url": "https://aiksen.github.io/calcula-chile/jubilacion.html", "description": "Estima tu pensión con tu saldo AFP, edad y sueldo, en pesos de hoy, sumando la PGU y el beneficio por años cotizados de la reforma de pensiones.", "inLanguage": "es-CL", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CLP"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calcula Chile", "item": "https://aiksen.github.io/calcula-chile/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora de pensión AFP: cuánto será mi jubilación", "item": "https://aiksen.github.io/calcula-chile/jubilacion.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la tasa de reemplazo?", "acceptedAnswer": {"@type": "Answer", "text": "Es cuánto de tu último sueldo recibes como pensión. Una tasa de 50% significa que tu pensión es la mitad de tu sueldo."}}, {"@type": "Question", "name": "¿Cómo subo mi pensión?", "acceptedAnswer": {"@type": "Answer", "text": "Hay tres palancas: cotizar más meses al año, jubilar unos años después (el fondo crece y se reparte en menos años) y ahorrar en APV. Mueve los controles para ver cuál pesa más en tu caso."}}, {"@type": "Question", "name": "¿Renta vitalicia o retiro programado?", "acceptedAnswer": {"@type": "Answer", "text": "La renta vitalicia la paga una compañía de seguros y es fija en UF de por vida. El retiro programado lo paga la AFP, mantiene tu fondo heredable y baja con los años. Para comparar ofertas reales usa el SCOMP al momento de jubilar."}}]}]}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html">Crédito hipotecario</a><a href="interes-compuesto.html">Interés compuesto</a><a href="sueldo-liquido.html">Sueldo líquido</a><a href="jubilacion.html" aria-current=page>Jubilación</a><a href="finiquito.html">Finiquito</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html">Crédito hipotecario</a><a href="interes-compuesto.html">Interés compuesto</a><a href="sueldo-liquido.html">Sueldo líquido</a><a href="jubilacion.html" aria-current=page>Jubilación</a><a href="boleta-honorarios.html">Honorarios</a><a href="uf-a-pesos.html">UF a pesos</a><a href="finiquito.html">Finiquito</a></nav></div></header>
 <div class="ticker" id="ticker" aria-label="Indicadores del día"><div class="wrap">
 <span>UF hoy <b data-i="uf">…</b></span><span>UTM <b data-i="utm">…</b></span><span>Dólar <b data-i="dolar">…</b></span>
 <span class="src" data-i="src">Cargando indicadores…</span></div></div>
@@ -27,7 +30,7 @@
 <p class="lead">Con tu saldo en la AFP, tu edad y tu sueldo, estima tu pensión mensual en pesos de hoy. Suma la PGU y el beneficio por años cotizados de la reforma de pensiones.</p>
 
 <div class="calc">
-<form class="panel" id="f" onsubmit="return false">
+<form class="panel" id="f">
   <div class="field">
     <span class="lbl">Sexo (define la expectativa de vida)</span>
     <fieldset id="sexo" class="seg" style="margin:0;padding:0">
@@ -83,8 +86,10 @@
   <div class="fig" id="fig"><svg role="img" aria-label="Saldo proyectado por edad, dividido en aportes y rentabilidad"></svg><div class="tip"></div></div>
   <div class="legend"><span><i style="background:var(--cap)"></i>Saldo actual y aportes</span><span><i style="background:var(--acc)"></i>Rentabilidad ganada</span></div>
   <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button></div>
+
 </section>
 </div>
+
 
 <div class="prose">
 <h2>Cómo se estima tu pensión</h2>
@@ -95,6 +100,7 @@
 <li><b>Beneficio por años cotizados:</b> 0,1 UF por cada año cotizado, hasta 2,5 UF, desde los 65 años. Piden un mínimo de 20 años a los hombres y 10 a las mujeres (este último sube a 15 años de aquí a 2035).</li>
 </ol>
 <p>No incluye el bono por hijo, la compensación por expectativa de vida para mujeres, la cotización con rentabilidad protegida ni el APV. Considera pensión sin beneficiarios (cónyuge o hijos), que la bajaría algo.</p>
+
 <div class="faq">
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Qué es la tasa de reemplazo?</summary><p>Es cuánto de tu último sueldo recibes como pensión. Una tasa de 50% significa que tu pensión es la mitad de tu sueldo.</p></details>

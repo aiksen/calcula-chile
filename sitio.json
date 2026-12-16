@@ -1,0 +1,37 @@
+{
+  "url": "https://aiksen.github.io/calcula-chile",
+  "adsense": {
+    "cliente": "",
+    "bloques": {
+      "resultado": "",
+      "contenido": ""
+    }
+  },
+  "goatcounter": "",
+  "socios": {
+    "hipotecario": {
+      "titulo": "¿Ya tienes tu dividendo?",
+      "texto": "Compara la tasa y la CAE que te ofrecen varios bancos antes de firmar.",
+      "boton": "Comparar créditos hipotecarios",
+      "url": ""
+    },
+    "inversion": {
+      "titulo": "Pon a crecer tu ahorro.",
+      "texto": "Abre una cuenta de inversión con aportes automáticos desde montos bajos.",
+      "boton": "Empezar a invertir",
+      "url": ""
+    },
+    "apv": {
+      "titulo": "Sube tu pensión con APV.",
+      "texto": "El Estado te bonifica el 15% de lo que ahorres en APV régimen A, con tope de 6 UTM al año.",
+      "boton": "Abrir un APV",
+      "url": ""
+    },
+    "credito": {
+      "titulo": "¿Necesitas un crédito?",
+      "texto": "Compara la cuota y la CAE de créditos de consumo de varias entidades.",
+      "boton": "Comparar créditos",
+      "url": ""
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<main class="band"><div class="wrap">
+<h1>Calculadora de boleta de honorarios</h1>
+<p class="lead">Cuánto recibes líquido de una boleta de honorarios, o cuánto tienes que cobrar en bruto para recibir lo que necesitas. Con la retención de 15,25% de 2026 y la de 16% que rige desde enero de 2027.</p>
+
+<div class="calc">
+<form class="panel" id="f">
+  <div class="field">
+    <span class="lbl">Quiero calcular</span>
+    <fieldset id="modo" class="seg" style="margin:0;padding:0">
+      <legend class="lbl" style="position:absolute;left:-9999px">Tipo de cálculo</legend>
+      <label><input type="radio" name="modo" value="b2l" checked><span>Bruto → líquido</span></label>
+      <label><input type="radio" name="modo" value="l2b"><span>Líquido → bruto</span></label>
+    </fieldset>
+  </div>
+  <div class="field">
+    <label for="monto" id="l-monto">Monto bruto de la boleta</label>
+    <input type="number" id="monto" min="0" step="1000" value="1000000" inputmode="numeric">
+    <input type="range" id="monto-r" min="50000" max="5000000" step="10000" value="1000000" aria-label="Monto (deslizador)">
+    <small id="o-monto"></small>
+  </div>
+  <div class="row2">
+    <div class="field"><label for="ano">Año de emisión</label>
+      <select id="ano"><option value="2026">2026 (15,25%)</option><option value="2027">2027 (16%)</option><option value="2028">2028 en adelante (17%)</option></select>
+    </div>
+    <div class="field"><label for="n">Boletas al año</label><input type="number" id="n" min="1" max="60" step="1" value="12" inputmode="numeric"><small>Para proyectar el total anual</small></div>
+  </div>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub" id="r-lbl">Recibes líquido</p>
+  <p class="big" id="r-big">…</p>
+  <p class="sub" id="r-sub"></p>
+  <div class="kpis">
+    <div class="kpi"><span>Monto bruto</span><b id="r-bruto"></b></div>
+    <div class="kpi"><span>Retención</span><b id="r-ret"></b></div>
+    <div class="kpi"><span>Líquido</span><b id="r-liq"></b></div>
+    <div class="kpi"><span id="r-anual-l">Retenido en el año</span><b id="r-anual"></b></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <p class="note" id="r-cmp"></p>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button><a class="btn" href="sueldo-liquido.html">¿Y con contrato? Sueldo líquido</a></div>
+<!--socio:inversion-->
+</section>
+</div>
+<!--anuncio:resultado-->
+
+<h2>Retención por año</h2>
+<div class="scroll"><table id="t"><thead><tr><th>Año</th><th>Tasa de retención</th><th>Retención</th><th>Líquido</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Calculado con el monto bruto de arriba. La tasa sube cada enero hasta llegar a 17% en 2028 (Ley 21.133).</p>
+
+<div class="prose">
+<h2>Cómo se calcula</h2>
+<p>Quien te paga (una empresa o persona con contabilidad) se queda con un porcentaje de la boleta y lo entera en el SII a tu nombre. Tú recibes el resto.</p>
+<p><b>Líquido = bruto × (1 − tasa)</b>. Para saber cuánto cobrar y recibir un líquido exacto se hace al revés: <b>bruto = líquido ÷ (1 − tasa)</b>. Con 15,25%, para recibir $1.000.000 líquidos debes emitir una boleta por $1.179.941.</p>
+<p>Si la boleta la emites a una persona sin contabilidad, nadie te retiene y tú mismo pagas ese porcentaje como pago provisional en tu declaración mensual (formulario 29).</p>
+<h2>Para qué es la retención</h2>
+<p>No es solo impuesto. Desde 2019 la retención financia tus cotizaciones de independiente: pensión, salud, seguro de invalidez y sobrevivencia, seguro de accidentes del trabajo y el seguro para padres de niños enfermos (Ley SANNA). En la Operación Renta de abril el SII usa lo retenido para pagar esas cotizaciones y el impuesto anual. Si sobra, te devuelve la diferencia.</p>
+<!--anuncio:contenido-->
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuál es la retención de boletas de honorarios en 2027?</summary><p>16% para las boletas emitidas desde el 1 de enero de 2027. En 2026 es 15,25% y desde 2028 queda fija en 17%.</p></details>
+<details><summary>¿Me devuelven la retención?</summary><p>Puede ser. En la Operación Renta de abril se pagan tus cotizaciones y tu impuesto anual con lo retenido. Si tus ingresos anuales son bajos y pagas poco impuesto, recibes una devolución; si tus ingresos son altos, podrías tener que pagar una diferencia.</p></details>
+<details><summary>¿Cuánto debo cobrar para recibir un monto líquido?</summary><p>Divide el líquido que quieres por (1 − tasa). En 2026 es dividir por 0,8475 y en 2027 por 0,84. Elige "Líquido → bruto" en la calculadora para hacerlo automático.</p></details>
+<details><summary>¿La fecha que manda es la del trabajo o la de la boleta?</summary><p>La de emisión de la boleta. Un trabajo de diciembre de 2026 facturado en enero de 2027 lleva la retención de 16%.</p></details>
+</div>
+</div>
+</div></main>
+<!--js:honorarios.js-->
