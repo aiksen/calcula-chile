@@ -9,16 +9,19 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://mindicador.cl; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://aiksen.github.io/calcula-chile/sueldo-liquido.html">
+<meta property="og:url" content="https://aiksen.github.io/calcula-chile/sueldo-liquido.html">
 <meta property="og:title" content="Calculadora de sueldo líquido Chile 2026">
 <meta property="og:description" content="Calcula tu sueldo líquido desde el bruto (o al revés) con AFP, Fonasa o isapre, seguro de cesantía e impuesto único con los tramos vigentes.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de sueldo líquido Chile 2026", "url": "https://aiksen.github.io/calcula-chile/sueldo-liquido.html", "description": "Calcula tu sueldo líquido desde el bruto (o al revés) con AFP, Fonasa o isapre, seguro de cesantía e impuesto único con los tramos vigentes.", "inLanguage": "es-CL", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CLP"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calcula Chile", "item": "https://aiksen.github.io/calcula-chile/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora de sueldo líquido Chile 2026", "item": "https://aiksen.github.io/calcula-chile/sueldo-liquido.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el tope imponible?", "acceptedAnswer": {"@type": "Answer", "text": "Es el máximo sobre el que se calculan las cotizaciones. Desde febrero de 2026 es 90 UF para AFP y salud, y 135,2 UF para el seguro de cesantía. Lo que ganes sobre ese monto no paga cotizaciones."}}, {"@type": "Question", "name": "¿Desde cuánto se paga impuesto?", "acceptedAnswer": {"@type": "Answer", "text": "Desde 13,5 UTM de renta tributable al mes, cerca de $982.827 en diciembre de 2026. Bajo eso estás exento."}}, {"@type": "Question", "name": "¿Qué AFP cobra menos?", "acceptedAnswer": {"@type": "Answer", "text": "Hoy AFP Uno (0,46%) y Modelo (0,58%) tienen las comisiones más bajas. Elige otra AFP en la calculadora para ver la diferencia en pesos."}}]}]}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html">Crédito hipotecario</a><a href="interes-compuesto.html">Interés compuesto</a><a href="sueldo-liquido.html" aria-current=page>Sueldo líquido</a><a href="jubilacion.html">Jubilación</a><a href="finiquito.html">Finiquito</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c4-3 7 1 11-2s6-6 11-3" fill="none" stroke="#d6127e" stroke-width="2.5" stroke-linecap="round"/><path d="M7 11c3-2 6 0 9-1s5-3 8-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>Calcula Chile</a><nav aria-label="Calculadoras"><a href="credito-hipotecario.html">Crédito hipotecario</a><a href="interes-compuesto.html">Interés compuesto</a><a href="sueldo-liquido.html" aria-current=page>Sueldo líquido</a><a href="jubilacion.html">Jubilación</a><a href="boleta-honorarios.html">Honorarios</a><a href="uf-a-pesos.html">UF a pesos</a><a href="finiquito.html">Finiquito</a></nav></div></header>
 <div class="ticker" id="ticker" aria-label="Indicadores del día"><div class="wrap">
 <span>UF hoy <b data-i="uf">…</b></span><span>UTM <b data-i="utm">…</b></span><span>Dólar <b data-i="dolar">…</b></span>
 <span class="src" data-i="src">Cargando indicadores…</span></div></div>
@@ -27,7 +30,7 @@
 <p class="lead">De sueldo bruto a líquido, o al revés. Con la comisión real de tu AFP, Fonasa o isapre, seguro de cesantía e impuesto único calculado con la UTM del mes.</p>
 
 <div class="calc">
-<form class="panel" id="f" onsubmit="return false">
+<form class="panel" id="f">
   <div class="field">
     <span class="lbl">Quiero calcular</span>
     <fieldset id="modo" class="seg" style="margin:0;padding:0">
@@ -82,8 +85,10 @@
   </div>
   <p class="note" id="r-tope"></p>
   <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button></div>
+
 </section>
 </div>
+
 
 <h2>Tramos del impuesto único de segunda categoría</h2>
 <p class="note" id="t-utm">Calculados con la UTM del mes.</p>
@@ -98,6 +103,7 @@
 <li><b>Impuesto único:</b> a lo que queda se aplica la tabla de tramos del SII, que se expresa en UTM y cambia cada mes con ella.</li>
 </ol>
 <p>El seguro de invalidez y sobrevivencia y los nuevos aportes del empleador de la reforma de pensiones no se descuentan de tu sueldo, por eso no aparecen aquí.</p>
+
 <div class="faq">
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Qué es el tope imponible?</summary><p>Es el máximo sobre el que se calculan las cotizaciones. Desde febrero de 2026 es 90 UF para AFP y salud, y 135,2 UF para el seguro de cesantía. Lo que ganes sobre ese monto no paga cotizaciones.</p></details>
@@ -111,6 +117,7 @@
 <p><b>Calcula Chile</b> · Calculadoras con datos chilenos del día. UF, UTM y dólar desde el Banco Central y el SII, vía mindicador.cl.</p>
 <p>Los resultados son estimaciones referenciales y no constituyen una oferta ni asesoría financiera. Confirma condiciones con tu banco, AFP o empleador.</p>
 <p>Parámetros vigentes: tramos de impuesto único dic. 2026 (SII, expresados en UTM), topes imponibles 90 UF y 135,2 UF (desde feb. 2026), comisiones AFP según Superintendencia de Pensiones, PGU y beneficio por años cotizados según la reforma de pensiones (Ley 21.735).</p>
+<p class="firma">© Blancak Studios 2026</p>
 </div></footer>
 <script src="assets/comun.js"></script>
 <script src="assets/sueldo.js"></script>

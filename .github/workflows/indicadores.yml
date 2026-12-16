@@ -44,6 +44,7 @@ jobs:
           mkdir _site
           cp -r *.html assets data sitemap.xml robots.txt .nojekyll _site/
           [ -d .well-known ] && cp -r .well-known _site/ || true
+          [ -f ads.txt ] && cp ads.txt _site/ || true
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with: { path: _site }
   publicar:

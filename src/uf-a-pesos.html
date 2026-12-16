@@ -1,0 +1,58 @@
+<main class="band"><div class="wrap">
+<h1>UF hoy a pesos: conversor de UF, UTM y dólar</h1>
+<p class="lead">Convierte UF, UTM, dólares y pesos con el valor oficial del día, que se actualiza solo cada mañana. Abajo está la UF de cada día del mes, incluidos los días que el Banco Central ya publicó por adelantado.</p>
+
+<div class="calc">
+<form class="panel" id="f">
+  <div class="field"><label for="monto">Monto</label><input type="number" id="monto" min="0" step="any" value="1" inputmode="decimal"></div>
+  <div class="field">
+    <span class="lbl">Está en</span>
+    <fieldset id="de" class="seg" style="margin:0;padding:0">
+      <legend class="lbl" style="position:absolute;left:-9999px">Unidad del monto</legend>
+      <label><input type="radio" name="de" value="uf" checked><span>UF</span></label>
+      <label><input type="radio" name="de" value="utm"><span>UTM</span></label>
+      <label><input type="radio" name="de" value="dolar"><span>Dólar</span></label>
+      <label><input type="radio" name="de" value="clp"><span>Pesos</span></label>
+    </fieldset>
+  </div>
+  <div class="field">
+    <label for="fecha">UF de otro día</label>
+    <input type="date" id="fecha">
+    <small id="o-fecha">Déjalo vacío para usar la UF de hoy. Disponible para los días del mes pasado y de este mes.</small>
+  </div>
+</form>
+
+<section class="panel result" aria-live="polite">
+  <p class="sub" id="r-lbl">Equivale a</p>
+  <p class="big" id="r-big">…</p>
+  <p class="sub" id="r-sub"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="btns"><button type="button" class="pri" id="copiar">Copiar enlace con estos datos</button><a class="btn" href="credito-hipotecario.html">Simular dividendo en UF</a></div>
+<!--socio:hipotecario-->
+</section>
+</div>
+<!--anuncio:resultado-->
+
+<h2>Tabla rápida de UF a pesos</h2>
+<div class="scroll"><table id="t-rapida"><thead><tr><th>UF</th><th>Pesos hoy</th></tr></thead><tbody></tbody></table></div>
+
+<h2 id="h-mes">Valor de la UF día a día</h2>
+<div class="scroll"><table id="t-mes"><thead><tr><th>Fecha</th><th>Valor UF</th><th>Cambio diario</th></tr></thead><tbody></tbody></table></div>
+
+<div class="prose">
+<h2>Qué es la UF</h2>
+<p>La Unidad de Fomento es una unidad de cuenta reajustable según la inflación. Su valor en pesos cambia todos los días: entre el día 10 de un mes y el 9 del siguiente, sube o baja de a poco según el IPC del mes anterior. Por eso el Banco Central conoce y publica la UF de los próximos días por adelantado.</p>
+<p>Se usa para dividendos hipotecarios, arriendos, planes de isapre, seguros y topes legales, como el de las cotizaciones o la indemnización por años de servicio.</p>
+<h2>UTM y dólar</h2>
+<p>La UTM (Unidad Tributaria Mensual) cambia una vez al mes y se usa para impuestos y multas; por ejemplo, el impuesto único al sueldo se calcula por tramos de UTM. El dólar que usa este conversor es el dólar observado del Banco Central, no el precio de compra o venta de una casa de cambio.</p>
+<!--anuncio:contenido-->
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuánto es 1 UF en pesos hoy?</summary><p>El valor aparece arriba en la franja azul y en el resultado del conversor. Se actualiza solo cada mañana con el dato oficial del Banco Central.</p></details>
+<details><summary>¿Cómo paso pesos a UF?</summary><p>Divide el monto en pesos por el valor de la UF del día. En el conversor, elige "Pesos" e ingresa el monto.</p></details>
+<details><summary>¿Por qué la UF sube todos los días?</summary><p>Porque reparte en el mes la inflación del mes anterior. Si el IPC fue negativo, la UF baja de a poco durante ese período.</p></details>
+<details><summary>¿Qué UF se usa para pagar el dividendo?</summary><p>La del día en que pagas. Por eso el mismo dividendo en UF cuesta unos pesos distintos cada día.</p></details>
+</div>
+</div>
+</div></main>
+<!--js:conversor.js-->

@@ -178,5 +178,7 @@ window.CL = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   document.addEventListener('DOMContentLoaded', cargar);
+  // los formularios solo recalculan: Enter no debe recargar la página
+  document.addEventListener('submit', e => e.preventDefault());
   return { clp, uf, num, pct, corto, hoyISO, fechaTxt, onIndicadores, get, estado, copiar, barras, color, esc };
 })();
