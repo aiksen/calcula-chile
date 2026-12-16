@@ -125,3 +125,4 @@ footer p{margin:4px 0;max-width:80ch}
 .socio{margin-top:18px;padding:14px 16px;border:1px dashed var(--brown);border-radius:12px}
 .socio p{margin:0 0 8px}
 .socio .sub{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.firma{margin-top:12px;font-weight:600;color:var(--ink)}
