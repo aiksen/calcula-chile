@@ -1,17 +1,17 @@
 {
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-23",
  "fuente": "Banco Central y SII vía mindicador.cl",
  "uf": {
-  "valor": 41590.13,
-  "fecha": "2026-12-20"
+  "valor": 41614.21,
+  "fecha": "2026-12-23"
  },
  "utm": {
   "valor": 72802,
   "fecha": "2026-12-01"
  },
  "dolar": {
-  "valor": 1012.7,
-  "fecha": "2026-12-18"
+  "valor": 1010.87,
+  "fecha": "2026-12-23"
  },
  "ufSerie": {
   "2026-11-01": 41252.94,
