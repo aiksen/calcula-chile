@@ -35,11 +35,11 @@
     $('r-div').textContent = UF ? CL.clp(primero * UF) : CL.uf(primero);
     $('r-div-uf').textContent = CL.uf(primero) + (seg ? ' con seguros (' + CL.uf(cuota) + ' sin seguros)' : ' sin seguros') + (UF ? ' · UF a ' + CL.clp(UF) : '');
     $('r-seg').textContent = seg ? 'Seguros del primer mes: desgravamen ' + CL.uf(seg1[0]) + ', incendio y sismo ' + CL.uf(seg1[1]) + (ces ? ', cesantía ' + CL.uf(seg1[2]) : '') + '.' : '';
-    const ambos = v => CL.uf(v) + (UF ? ' · ' + CL.corto(v * UF) : '');
-    $('r-cred').textContent = ambos(C);
-    $('r-pie').textContent = ambos(valor * pie);
-    $('r-renta').textContent = UF ? CL.clp(primero * UF * 4) : CL.uf(primero * 4);
-    $('r-int').textContent = ambos(totInt);
+    const enPesos = v => UF ? CL.clp(v * UF) : CL.uf(v);
+    $('r-cred').textContent = enPesos(C);
+    $('r-pie').textContent = enPesos(valor * pie);
+    $('r-renta').textContent = enPesos(primero * 4);
+    $('r-int').textContent = enPesos(totInt);
 
     $('t').tBodies[0].innerHTML = filas.map(f => `<tr><td>${f.a}</td><td>${CL.num(f.cap + f.int + f.sg, 2)}</td><td>${CL.num(f.cap, 2)}</td><td>${CL.num(f.int, 2)}</td><td>${CL.num(f.sg, 2)}</td><td>${CL.num(f.saldo, 2)}</td><td>${UF ? CL.clp(f.saldo * UF) : '—'}</td></tr>`).join('');
 
