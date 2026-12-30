@@ -59,12 +59,11 @@
     <small>Se suman a la base de la indemnización y del aviso cuando se pagan todos los meses.</small>
   </div>
   <div class="row2">
-    <div class="field"><label for="tom">Vacaciones ya tomadas</label><input type="number" id="tom" min="0" step="0.5" value="60"><small>Días hábiles en total desde que entraste</small></div>
+    <div class="field"><label for="pend">Vacaciones pendientes</label><input type="number" id="pend" min="0" step="any" value="15" inputmode="decimal"><small>Días hábiles que te quedan a la fecha de término, incluidos los proporcionales (1,25 por mes)</small></div>
     <div class="field"><label for="dias">Días trabajados del último mes</label><input type="number" id="dias" min="0" max="31" step="1"><small id="o-dias">Se calcula con la fecha de término</small></div>
   </div>
   <details class="adv">
     <summary>Más opciones</summary>
-    <div class="field"><label for="prog">Días extra de feriado progresivo al año</label><input type="number" id="prog" min="0" max="20" value="0"><small>Un día más por cada 3 años con el mismo empleador, después de 10 años cotizados.</small></div>
     <div class="field"><label><span><input type="checkbox" id="afc" checked> Descontar aporte del empleador al seguro de cesantía</span></label><small>Solo se descuenta con necesidades de la empresa, y la Corte Suprema ha ordenado devolverlo si el despido se declara injustificado.</small></div>
     <div class="field"><label for="afcm">Aporte del empleador en tu cuenta de cesantía</label><input type="number" id="afcm" min="0" step="10000" placeholder="Se estima solo"><small id="o-afc">Míralo en tu cartola AFC para el monto exacto.</small></div>
   </details>
@@ -86,7 +85,7 @@
 <h2>Qué incluye un finiquito</h2>
 <ol>
 <li><b>Remuneración pendiente:</b> los días trabajados del último mes, a razón del sueldo mensual dividido en 30. A este monto se le descuentan AFP, salud e impuesto, como en cualquier liquidación.</li>
-<li><b>Vacaciones pendientes y proporcionales:</b> 15 días hábiles por año, o 1,25 por mes trabajado, menos los que ya tomaste. Los días hábiles se cuentan en el calendario desde el día siguiente al término, y se pagan también los sábados, domingos y festivos que caen en ese periodo. Por eso 10 días hábiles suelen ser unos 14 días pagados.</li>
+<li><b>Vacaciones pendientes y proporcionales:</b> 15 días hábiles por año, o 1,25 por mes trabajado, menos los que ya tomaste. Ese saldo suele aparecer en tu liquidación o en el portal de tu empresa; si tienes feriado progresivo, súmalo también. Los días hábiles se cuentan en el calendario desde el día siguiente al término, y se pagan también los sábados, domingos y festivos que caen en ese periodo. Por eso 10 días hábiles suelen ser unos 14 días pagados.</li>
 <li><b>Indemnización sustitutiva del aviso previo:</b> un mes de remuneración si te despiden por necesidades de la empresa sin avisarte con 30 días de anticipación.</li>
 <li><b>Indemnización por años de servicio:</b> 30 días de la última remuneración mensual por cada año trabajado, y una fracción de más de seis meses cuenta como año. Corresponde con al menos un año de antigüedad, con tope de 11 años y una remuneración tope de 90 UF.</li>
 <li><b>Recargos:</b> si un juez declara injustificado el despido, la indemnización sube 30% (necesidades de la empresa), 50% (autodespido) u 80% (despido disciplinario mal aplicado).</li>
