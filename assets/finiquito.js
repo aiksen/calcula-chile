@@ -44,7 +44,7 @@
   }
 
   if (!$('fin').value) $('fin').value = CL.hoyISO();
-  const st = CL.estado(['ini', 'fin', 'causal', 'aviso', 'injust', 'sueldo', 'noimp', 'tom', 'dias', 'prog', 'afc', 'afcm'], 'cl-finiquito');
+  const st = CL.estado(['ini', 'fin', 'causal', 'aviso', 'injust', 'sueldo', 'noimp', 'pend', 'dias', 'afc', 'afcm'], 'cl-finiquito');
   let diasManual = $('dias').value !== '';
   $('dias').addEventListener('input', () => diasManual = $('dias').value !== '');
 
@@ -73,10 +73,8 @@
     const remu = sueldo / 30 * dt + noimp / 30 * dt;
     $('o-dias').textContent = 'Desde el 1 de ' + fin.toLocaleDateString('es-CL', { month: 'long' }) + ' hasta el término';
 
-    // 2) vacaciones: devengadas desde el ingreso menos tomadas
-    const anual = 15 + Math.max(0, +$('prog').value || 0);
-    const devengadas = anual * meses / 12 + anual * dias / 360;
-    const pend = Math.max(0, devengadas - Math.max(0, +$('tom').value || 0));
+    // 2) vacaciones: saldo de días hábiles pendientes al término (incluye proporcionales y progresivos)
+    const pend = Math.max(0, +$('pend').value || 0);
     const diasPag = corridos(fin, pend);
     const vac = (sueldo / 30) * diasPag;
 
