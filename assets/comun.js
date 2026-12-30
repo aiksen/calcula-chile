@@ -101,6 +101,7 @@ window.CL = (() => {
       else if (el.tagName === 'FIELDSET') { const r = [...el.querySelectorAll('input')].find(i => i.value === v); if (r) r.checked = true; }
       else if (el.tagName === 'SELECT') { if ([...el.options].some(o => o.value === v)) el.value = v; }
       else if (el.type === 'number' || el.type === 'range') {
+        if (v.trim() === '') { if (el.type === 'number') el.value = ''; return; } // vacío no es 0
         const n = Number(v); if (!Number.isFinite(n)) return;
         const min = el.min !== '' ? +el.min : -Infinity, max = el.max !== '' ? +el.max : Infinity;
         el.value = Math.min(max, Math.max(min, n));

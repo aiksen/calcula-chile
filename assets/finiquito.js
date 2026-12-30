@@ -44,8 +44,11 @@
   }
 
   if (!$('fin').value) $('fin').value = CL.hoyISO();
-  const st = CL.estado(['ini', 'fin', 'causal', 'aviso', 'injust', 'sueldo', 'noimp', 'pend', 'dias', 'afc', 'afcm'], 'cl-finiquito');
-  let diasManual = $('dias').value !== '';
+  const st = CL.estado(['ini', 'fin', 'causal', 'aviso', 'injust', 'sueldo', 'noimp', 'pend', 'dias', 'afc', 'afcm'], 'cl-finiquito-2'); // -2: descarta el aporte AFC en 0 que se guardaba por error
+  // los días guardados solo cuentan como escritos a mano si difieren del valor automático
+  const diasAuto = f => Math.min(30, f.getDate());
+  const finGuardado = parse($('fin').value);
+  let diasManual = $('dias').value !== '' && !(finGuardado && +$('dias').value === diasAuto(finGuardado));
   $('dias').addEventListener('input', () => diasManual = $('dias').value !== '');
 
   function calcular() {
@@ -68,7 +71,7 @@
     const anosIAS = Math.min(TOPE_ANOS, anosComp + (resto > 6 ? 1 : 0));
 
     // 1) días trabajados del último mes
-    if (!diasManual) $('dias').value = Math.min(30, fin.getDate());
+    if (!diasManual) $('dias').value = diasAuto(fin);
     const dt = Math.max(0, +$('dias').value || 0);
     const remu = sueldo / 30 * dt + noimp / 30 * dt;
     $('o-dias').textContent = 'Desde el 1 de ' + fin.toLocaleDateString('es-CL', { month: 'long' }) + ' hasta el término';
